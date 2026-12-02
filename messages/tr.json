@@ -1,0 +1,65 @@
+{
+  "Common": {
+    "book": "Rezervasyon Yap",
+    "learnMore": "Daha Fazlasını Keşfet",
+    "readMore": "Devamını Oku",
+    "contact": "İletişim",
+    "close": "Kapat",
+    "menu": "Menü",
+    "language": "Dil"
+  },
+  "Nav": {
+    "home": "Ana Sayfa",
+    "rooms": "Odalarımız",
+    "gnhBar": "GNH Bar & Teras",
+    "rails": "RAILS Restoran",
+    "meetings": "Toplantılar & Etkinlikler",
+    "festive": "2026 Festive Sezonu",
+    "weddings": "Düğün",
+    "club": "KAYA CLUB",
+    "offers": "Teklifler",
+    "blog": "Blog",
+    "whatsOn": "Teklifler & Etkinlikler",
+    "guide": "Yerel Rehber",
+    "contact": "İletişim",
+    "faqs": "Sıkça Sorulan Sorular"
+  },
+  "Footer": {
+    "description": "1854’ten bu yana King’s Cross ve St. Pancras’ın kalbinde, Londra ile kusursuz biçimde bağlantılı bir şehir simgesi.",
+    "quickLinks": "Hızlı Bağlantılar",
+    "more": "Daha Fazla",
+    "newsletter": "Kampanya, etkinlik ve gelişmelerimizden ilk siz haberdar olun.",
+    "emailPlaceholder": "E-posta adresiniz",
+    "subscribe": "Abone Ol",
+    "rights": "Tüm hakları saklıdır.",
+    "privacySettings": "Çerez tercihleri"
+  },
+  "Home": {
+    "storyTag": "Hikâyemiz",
+    "storyTitle": "1854’ten bu yana bir Londra simgesi",
+    "storyP1": "Kaya Great Northern Hotel, 1854’ten bu yana zamansız karakterini çağdaş konfor ve içten misafirperverlikle buluşturarak seçkin gezginleri ağırlıyor.",
+    "storyP2": "King’s Cross ile St. Pancras International arasında ayrıcalıklı bir konuma sahip otelimiz; Londra metrosuna, şehirler arası trenlere ve Eurostar’a kolay erişim imkânı sunar.",
+    "storyQuote": "Londra’nın kalbinde klasik karakter ile butik konforun buluştuğu yer.",
+    "roomsTag": "Konaklama",
+    "roomsTitle": "Odalarımız",
+    "roomsDescription": "Ferahlığı, konforu ve binamızın Viktorya döneminden gelen karakterini öne çıkarmak üzere özenle tasarlandı.",
+    "diningTag": "Yeme & İçme",
+    "diningText": "Restoran ve barlarımız; kahve, kokteyl, beş çayı ve unutulmaz yemekler için canlı ve çağdaş bir atmosfer sunuyor.",
+    "offersTag": "Teklifler & Etkinlikler",
+    "offersTitle": "Keşfetmeye Değer Deneyimler"
+  },
+  "Consent": {
+    "title": "Gizlilik tercihleriniz",
+    "description": "Site kullanımını anlamak ve iletişimimizi geliştirmek için isteğe bağlı analiz ve pazarlama çerezleri kullanıyoruz. Tümünü kabul edebilir, reddedebilir veya tercihlerinizi özelleştirebilirsiniz.",
+    "necessary": "Zorunlu",
+    "necessaryDescription": "Web sitesinin ve gizlilik tercihlerinizin çalışması için gereklidir.",
+    "analytics": "Analiz",
+    "analyticsDescription": "Ziyaretleri anlamamıza ve web sitesini geliştirmemize yardımcı olur.",
+    "marketing": "Pazarlama",
+    "marketingDescription": "Meta Pixel dahil reklam performansının ölçülmesine olanak tanır.",
+    "acceptAll": "Tümünü Kabul Et",
+    "rejectAll": "Tümünü Reddet",
+    "save": "Tercihleri Kaydet",
+    "settings": "Özelleştir"
+  }
+}

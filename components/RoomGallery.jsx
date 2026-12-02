@@ -2,7 +2,12 @@
 
 import { useState } from 'react';
 
-export default function RoomGallery({ images, alt }) {
+export default function RoomGallery({
+  images,
+  alt,
+  previousLabel = 'Previous image',
+  nextLabel = 'Next image',
+}) {
   const [idx, setIdx] = useState(0);
 
   const goTo = (n) => {
@@ -20,7 +25,7 @@ export default function RoomGallery({ images, alt }) {
       </div>
       <button
         className="edwardian-detail-arrow edwardian-detail-arrow--prev"
-        aria-label="Previous"
+        aria-label={previousLabel}
         type="button"
         onClick={() => goTo(idx - 1)}
       >
@@ -30,7 +35,7 @@ export default function RoomGallery({ images, alt }) {
       </button>
       <button
         className="edwardian-detail-arrow edwardian-detail-arrow--next"
-        aria-label="Next"
+        aria-label={nextLabel}
         type="button"
         onClick={() => goTo(idx + 1)}
       >

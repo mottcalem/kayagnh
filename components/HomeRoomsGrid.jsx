@@ -1,7 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef } from 'react';
+import { useLocale } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 const ROOMS = [
   {
@@ -38,7 +39,45 @@ const ROOMS = [
   },
 ];
 
+const TURKISH_ROOMS = [
+  {
+    name: 'Couchette',
+    bg: '/img/rooms/couchette/Couchette-Room-1.jpg',
+    href: '/rooms/couchette',
+    desc: 'Kısa konaklamalar için ideal; Hypnos çift kişilik yatak, duşakabin ve her alanı incelikle değerlendiren bir tasarım.',
+    size: '140 × 200 cm Hypnos yatak',
+    guests: '1–2 Misafir',
+  },
+  {
+    name: 'Edwardian',
+    bg: '/img/basic/Edwardian-King-Room-1-1.webp',
+    href: '/rooms/edwardian',
+    desc: 'Çatının altında, zengin ceviz kaplamalar, akıllı depolama çözümleri ve dingin bir vagon atmosferi.',
+    size: '160 × 200 cm Hypnos yatak',
+    guests: '2 Misafir',
+  },
+  {
+    name: 'Heritage',
+    bg: '/img/basic/Heritage-Room-3.jpg',
+    href: '/rooms/heritage',
+    desc: 'Özel tasarım ceviz ve deri mobilyalar, yüksek giyotin pencereler ve tarihî King’s Cross ya da St Pancras manzaraları.',
+    size: '160 × 200 cm Hypnos yatak',
+    guests: '2 Misafir',
+  },
+  {
+    name: 'Victorian',
+    bg: '/img/basic/Victorian-Room-1.webp',
+    href: '/rooms/victorian',
+    desc: 'Gün ışığıyla dolan, özenle tasarlanmış iç mekânlar; bağımsız küvet veya ferah çift duş seçeneği.',
+    size: '200 × 200 cm Hypnos yatak',
+    guests: '2 Misafir',
+  },
+];
+
 export default function HomeRoomsGrid() {
+  const locale = useLocale();
+  const isTurkish = locale === 'tr';
+  const rooms = isTurkish ? TURKISH_ROOMS : ROOMS;
   const gridRef = useRef(null);
 
   useEffect(() => {
@@ -83,7 +122,7 @@ export default function HomeRoomsGrid() {
   return (
     <>
       <div className="rooms-expandable-grid reveal" ref={gridRef}>
-        {ROOMS.map((room) => (
+        {rooms.map((room) => (
           <div className="room-expandable" key={room.name}>
             <div className="room-exp-bg" style={{ backgroundImage: `url('${room.bg}')` }} />
             <div className="room-exp-gradient" />
@@ -100,10 +139,10 @@ export default function HomeRoomsGrid() {
               </div>
               <div className="room-exp-actions">
                 <Link href={room.href} className="btn-exp btn-exp-primary">
-                  Explore More
+                  {isTurkish ? 'Detayları Keşfedin' : 'Explore More'}
                 </Link>
                 <button type="button" className="btn-exp btn-exp-outline rooms-book-btn" onClick={openBooking}>
-                  Book Now
+                  {isTurkish ? 'Rezervasyon Yapın' : 'Book Now'}
                 </button>
               </div>
             </div>
@@ -113,7 +152,7 @@ export default function HomeRoomsGrid() {
 
       <div className="rooms-explore-cta reveal">
         <Link href="/our-rooms#ourRoomsHeading" className="btn btn-primary">
-          Explore Rooms
+          {isTurkish ? 'Odaları Keşfedin' : 'Explore Rooms'}
         </Link>
       </div>
     </>

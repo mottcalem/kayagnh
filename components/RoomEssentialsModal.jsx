@@ -3,7 +3,13 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-export default function RoomEssentialsModal({ title, items, label = 'Room Essentials' }) {
+export default function RoomEssentialsModal({
+  title,
+  items,
+  label = 'Room Essentials',
+  eyebrow = 'Good to Know',
+  closeLabel = 'Close room essentials',
+}) {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -36,14 +42,14 @@ export default function RoomEssentialsModal({ title, items, label = 'Room Essent
                 <button
                   type="button"
                   className="essentials-modal-close"
-                  aria-label="Close room essentials"
+                  aria-label={closeLabel}
                   onClick={() => setOpen(false)}
                 >
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M18 6L6 18M6 6l12 12" />
                   </svg>
                 </button>
-                <span className="editorial-eyebrow">Good to Know</span>
+                <span className="editorial-eyebrow">{eyebrow}</span>
                 <h2 className="essentials-modal-title">{title}</h2>
                 <ul className="essentials-modal-list">
                   {items.map((item) => <li key={item}>{item}</li>)}

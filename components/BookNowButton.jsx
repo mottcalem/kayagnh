@@ -1,6 +1,9 @@
 'use client';
 
-export default function BookNowButton({ className = 'btn btn-primary', children = 'Book Now', style }) {
+import { useTranslations } from 'next-intl';
+
+export default function BookNowButton({ className = 'btn btn-primary', children, style }) {
+  const t = useTranslations('Common');
   return (
     <button
       type="button"
@@ -8,7 +11,7 @@ export default function BookNowButton({ className = 'btn btn-primary', children 
       style={style}
       onClick={() => document.getElementById('bookNowBtn')?.click()}
     >
-      {children}
+      {children || t('book')}
     </button>
   );
 }

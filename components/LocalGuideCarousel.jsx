@@ -19,7 +19,7 @@ function emphasiseText(text, phrases = []) {
   );
 }
 
-function LocalGuideCard({ card }) {
+function LocalGuideCard({ card, locale }) {
   const body = (
     <div className="local-guide-card-shell">
       <div className="local-guide-card-media">
@@ -31,7 +31,7 @@ function LocalGuideCard({ card }) {
         </p>
         <div className="local-guide-card-panel">
           <p className="local-guide-card-text">{emphasiseText(card.text, card.textEmphasis)}</p>
-          <span className="local-guide-card-cta">Read More</span>
+          <span className="local-guide-card-cta">{locale === 'tr' ? 'Detaylı Bilgi' : 'Read More'}</span>
         </div>
       </div>
     </div>
@@ -57,14 +57,14 @@ function LocalGuideCard({ card }) {
   );
 }
 
-export default function LocalGuideCarousel({ cards }) {
+export default function LocalGuideCarousel({ cards, locale = 'en' }) {
   return (
     <EditorialCarousel
-      label="Local guide articles"
+      label={locale === 'tr' ? 'Yerel rehber yazıları' : 'Local guide articles'}
       className="local-guide-carousel local-guide-carousel--duo editorial-carousel--duo"
     >
       {cards.map((card) => (
-        <LocalGuideCard key={card.id} card={card} />
+        <LocalGuideCard key={card.id} card={card} locale={locale} />
       ))}
     </EditorialCarousel>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocale } from 'next-intl';
 
 const EXPEDIA_REVIEWS_URL =
   'https://www.expedia.com/London-Hotels-Kaya-Great-Northern-Hotel.h5921175.Hotel-Information?pwaDialog=summary-reviews-5921175';
@@ -43,7 +44,45 @@ const TESTIMONIALS = [
   },
 ];
 
-function ReviewQuote({ text, open, onToggle }) {
+const TURKISH_TESTIMONIALS = [
+  {
+    text: '“Konumu mükemmel. Çok temiz. Bornoz, terlik, duş jeli ve ihtiyaç duyabileceğiniz her şey düşünülmüş; Londra seyahatimde daha az eşya taşımamı sağladı.”',
+    author: 'Katherine',
+    initial: 'K',
+    date: 'Kasım 2026',
+    stars: 5,
+  },
+  {
+    text: '“Oda küçük ama temizdi; çalışanlar yardımsever ve içtendi. Kahvaltı çok iyi, bar ekibi ise son derece profesyoneldi.”',
+    author: 'Pauline',
+    initial: 'P',
+    date: 'Eylül 2026',
+    stars: 5,
+  },
+  {
+    text: '“Çok güzel bir otel; dekorasyon son derece kaliteli ve seçkin bir his veriyor. Konumu da harika.”',
+    author: 'James',
+    initial: 'J',
+    date: 'Eylül 2026',
+    stars: 5,
+  },
+  {
+    text: '“Harika bir konum, son derece temiz.”',
+    author: 'Subodh',
+    initial: 'S',
+    date: 'Eylül 2026',
+    stars: 5,
+  },
+  {
+    text: '“Kusursuz; harika konumda, çok güzel bir otel.”',
+    author: 'William',
+    initial: 'W',
+    date: 'Ağustos 2026',
+    stars: 5,
+  },
+];
+
+function ReviewQuote({ text, open, onToggle, moreLabel, lessLabel }) {
   const quoteRef = useRef(null);
   const [overflows, setOverflows] = useState(false);
 
@@ -67,7 +106,7 @@ function ReviewQuote({ text, open, onToggle }) {
       </blockquote>
       {overflows ? (
         <button type="button" className="testimonial-more" aria-expanded={open} onClick={onToggle}>
-          {open ? 'Less' : 'More'}
+          {open ? lessLabel : moreLabel}
         </button>
       ) : null}
     </>
@@ -75,6 +114,9 @@ function ReviewQuote({ text, open, onToggle }) {
 }
 
 export default function HomeTestimonials() {
+  const locale = useLocale();
+  const isTurkish = locale === 'tr';
+  const testimonials = isTurkish ? TURKISH_TESTIMONIALS : TESTIMONIALS;
   const [current, setCurrent] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const sectionRef = useRef(null);
@@ -82,16 +124,16 @@ export default function HomeTestimonials() {
 
   const updateTestimonial = useCallback((index) => {
     setExpanded(false);
-    setCurrent((index + TESTIMONIALS.length) % TESTIMONIALS.length);
-  }, []);
+    setCurrent((index + testimonials.length) % testimonials.length);
+  }, [testimonials.length]);
 
   const startAutoPlay = useCallback(() => {
     if (intervalRef.current) clearInterval(intervalRef.current);
     intervalRef.current = setInterval(() => {
       setExpanded(false);
-      setCurrent((prev) => (prev + 1) % TESTIMONIALS.length);
+      setCurrent((prev) => (prev + 1) % testimonials.length);
     }, 5000);
-  }, []);
+  }, [testimonials.length]);
 
   useEffect(() => {
     if (expanded) {
@@ -119,30 +161,32 @@ export default function HomeTestimonials() {
   }, [expanded, startAutoPlay]);
 
   return (
-    <section className="section testimonials" id="testimonials" aria-label="Kaya Hotels and guest testimonials" ref={sectionRef}>
+    <section className="section testimonials" id="testimonials" aria-label={isTurkish ? 'Kaya Hotels ve misafir yorumları' : 'Kaya Hotels and guest testimonials'} ref={sectionRef}>
       <div className="testimonials-bg-pattern" />
       <div className="container">
         <div className="kaya-reviews-grid">
           <div className="kaya-brand-story reveal">
-            <span className="section-tag">Part of Kaya Hotels &amp; Resorts</span>
+            <span className="section-tag">{isTurkish ? 'Kaya Hotels & Resorts Ailesinin Bir Parçası' : 'Part of Kaya Hotels & Resorts'}</span>
             <h2 className="section-title">
-            London Heritage, 
+              {isTurkish ? 'Londra Mirası,' : 'London Heritage,'}
               <br />
-              Kaya Hospitality
+              {isTurkish ? 'Kaya Misafirperverliği' : 'Kaya Hospitality'}
             </h2>
             <div className="title-ornament" />
             <p>
-            Kaya Great Northern Hotel combines the character and history of one of London’s original railway hotels with the warmth and personal service of Kaya Hotels & Resorts. Together, we create a distinctive stay in the heart of King’s Cross.
+              {isTurkish
+                ? 'Kaya Great Northern Hotel, Londra’nın ilk istasyon otellerinden birinin karakterini ve tarihini Kaya Hotels & Resorts’un sıcak, kişiye özel hizmet anlayışıyla buluşturuyor. King’s Cross’un kalbinde, Eurostar’a kolay erişim sunan ayrıcalıklı bir konaklama deneyimi yaratıyoruz.'
+                : 'Kaya Great Northern Hotel combines the character and history of one of London’s original railway hotels with the warmth and personal service of Kaya Hotels & Resorts. Together, we create a distinctive stay in the heart of King’s Cross.'}
             </p>
             <a href="https://kayahotels.com/en" className="btn kaya-brand-cta" target="_blank" rel="noopener noreferrer">
-              Discover Kaya Hotels &amp; Resorts
+              {isTurkish ? 'Kaya Hotels & Resorts’u Keşfedin' : 'Discover Kaya Hotels & Resorts'}
             </a>
           </div>
 
           <div className="guest-reviews-panel reveal">
             <div className="guest-reviews-heading">
-              <span className="section-tag">Guest Reviews</span>
-              <h2 className="section-title">What Our Guests Say</h2>
+              <span className="section-tag">{isTurkish ? 'Misafir Yorumları' : 'Guest Reviews'}</span>
+              <h2 className="section-title">{isTurkish ? 'Misafirlerimiz Ne Diyor?' : 'What Our Guests Say'}</h2>
             </div>
             <div className="testimonials-slider" id="testimonialSlider">
               <div
@@ -150,18 +194,20 @@ export default function HomeTestimonials() {
                 id="testimonialTrack"
                 style={{ transform: `translateX(-${current * 100}%)` }}
               >
-                {TESTIMONIALS.map((t, index) => {
+                {testimonials.map((t, index) => {
                   const isOpen = expanded && current === index;
 
                   return (
                   <article className="testimonial-card" key={t.author}>
-                    <div className="testimonial-stars" aria-label={`${t.stars} out of 5`}>
+                    <div className="testimonial-stars" aria-label={isTurkish ? `5 üzerinden ${t.stars}` : `${t.stars} out of 5`}>
                       {'★'.repeat(t.stars)}
                       <span className="testimonial-stars-empty">{'★'.repeat(5 - t.stars)}</span>
                     </div>
                     <ReviewQuote
                       text={t.text}
                       open={isOpen}
+                      moreLabel={isTurkish ? 'Devamı' : 'More'}
+                      lessLabel={isTurkish ? 'Daha az' : 'Less'}
                       onToggle={() => setExpanded((open) => (current === index ? !open : true))}
                     />
                     <div className="testimonial-author">
@@ -180,7 +226,7 @@ export default function HomeTestimonials() {
                   type="button"
                   className="testimonial-btn prev"
                   id="testPrev"
-                  aria-label="Previous review"
+                  aria-label={isTurkish ? 'Önceki yorum' : 'Previous review'}
                   onClick={() => updateTestimonial(current - 1)}
                 >
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
@@ -188,14 +234,14 @@ export default function HomeTestimonials() {
                   </svg>
                 </button>
                 <div className="testimonial-dots" id="testDots">
-                  {TESTIMONIALS.map((t, index) => (
+                  {testimonials.map((t, index) => (
                     <span
                       key={t.author}
                       className={`dot${current === index ? ' active' : ''}`}
                       data-index={index}
                       role="button"
                       tabIndex={0}
-                      aria-label={`Review ${index + 1}`}
+                      aria-label={isTurkish ? `${index + 1}. yorum` : `Review ${index + 1}`}
                       onClick={() => updateTestimonial(index)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') updateTestimonial(index);
@@ -207,7 +253,7 @@ export default function HomeTestimonials() {
                   type="button"
                   className="testimonial-btn next"
                   id="testNext"
-                  aria-label="Next review"
+                  aria-label={isTurkish ? 'Sonraki yorum' : 'Next review'}
                   onClick={() => updateTestimonial(current + 1)}
                 >
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
@@ -222,23 +268,23 @@ export default function HomeTestimonials() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              See More
+              {isTurkish ? 'Daha Fazlasını Görün' : 'See More'}
             </a>
-            <div className="review-platforms" aria-label="Review Kaya Great Northern Hotel">
-              <span>Share your stay</span>
+            <div className="review-platforms" aria-label={isTurkish ? "Kaya Great Northern Hotel'ı değerlendirin" : 'Review Kaya Great Northern Hotel'}>
+              <span>{isTurkish ? 'Deneyiminizi paylaşın' : 'Share your stay'}</span>
               <a
                 href="https://www.booking.com/reviews/gb/hotel/great-northern-london.en-gb.html"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
               >
-                Review on Booking.com
+                {isTurkish ? 'Booking.com’da değerlendirin' : 'Review on Booking.com'}
               </a>
               <a
                 href="https://www.expedia.com/London-Hotels-Kaya-Great-Northern-Hotel.h5921175.Hotel-Information"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
               >
-                Review on Expedia
+                {isTurkish ? 'Expedia’da değerlendirin' : 'Review on Expedia'}
               </a>
             </div>
           </div>

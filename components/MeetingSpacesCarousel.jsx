@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import EditorialCarousel from '@/components/EditorialCarousel';
 import IntroImageCarousel from '@/components/IntroImageCarousel';
 
-function MeetingSpaceCard({ space, enquiryUrl }) {
+function MeetingSpaceCard({ space, enquiryUrl, enquiryLabel }) {
   const slides = space.images?.length
     ? space.images
     : space.image
@@ -33,7 +33,7 @@ function MeetingSpaceCard({ space, enquiryUrl }) {
           <p className="bar-card-text">{space.text}</p>
           {space.meta ? <p className="bar-card-meta">{space.meta}</p> : null}
           <a className="btn bar-card-btn bar-card-btn--on-card" href={enquiryUrl}>
-            Make An Enquire
+            {enquiryLabel}
           </a>
         </div>
       </div>
@@ -92,21 +92,26 @@ function useEqualMeetingSlideHeights(rootRef, spaceCount) {
   }, [rootRef, spaceCount]);
 }
 
-export default function MeetingSpacesCarousel({ spaces, enquiryUrl }) {
+export default function MeetingSpacesCarousel({
+  spaces,
+  enquiryUrl,
+  enquiryLabel = 'Make an Enquiry',
+  carouselLabel = 'Meeting and event spaces',
+}) {
   const rootRef = useRef(null);
   useEqualMeetingSlideHeights(rootRef, spaces.length);
 
   return (
     <div ref={rootRef}>
       <EditorialCarousel
-        label="Meeting and event spaces"
+        label={carouselLabel}
         className="meetings-spaces-carousel editorial-carousel--duo"
         autoplay
         autoplayMs={8000}
       >
         {spaces.map((space) => (
           <div className="meetings-space-slide" key={space.badge}>
-            <MeetingSpaceCard space={space} enquiryUrl={enquiryUrl} />
+            <MeetingSpaceCard space={space} enquiryUrl={enquiryUrl} enquiryLabel={enquiryLabel} />
           </div>
         ))}
       </EditorialCarousel>

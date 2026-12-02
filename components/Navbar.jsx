@@ -1,11 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS, SITE } from '@/lib/site';
+import { getPathname, Link } from '@/i18n/navigation';
+import { getLocalizedPath } from '@/lib/route-manifest';
 
 export default function Navbar() {
+  const locale = useLocale();
+  const t = useTranslations('Nav');
+  const common = useTranslations('Common');
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -28,6 +33,11 @@ export default function Navbar() {
     setMenuOpen(false);
   }, [pathname]);
 
+  const switchLocale = (nextLocale) => {
+    if (nextLocale === locale) return;
+    window.location.assign(getLocalizedPath(pathname, nextLocale));
+  };
+
   return (
     <>
       <nav className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar" role="navigation" aria-label="Main navigation">
@@ -40,11 +50,11 @@ export default function Navbar() {
             <button
               className="nav-toggle"
               id="navToggle"
-              aria-label="Open menu"
+              aria-label={common('menu')}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(true)}
             >
-              <span className="hamburger-text">Menu</span>
+              <span className="hamburger-text">{common('menu')}</span>
               <span className="hamburger-icon">
                 <span className="hamburger-line" />
                 <span className="hamburger-line" />
@@ -59,7 +69,7 @@ export default function Navbar() {
         <div className="menu-overlay-bg" onClick={() => setMenuOpen(false)} />
         <div className="menu-overlay-content">
           <div className="menu-header">
-            <button className="menu-close-btn" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+            <button className="menu-close-btn" aria-label={`${common('close')} ${common('menu')}`} onClick={() => setMenuOpen(false)}>
               <span className="close-line" />
               <span className="close-line" />
             </button>
@@ -67,9 +77,14 @@ export default function Navbar() {
           <nav className="menu-nav" aria-label="Full screen navigation">
             <ul className="menu-list">
               {NAV_LINKS.map((link) => {
-                const active = !link.target && (link.href === pathname || (link.href !== '/' && pathname.startsWith(link.href)));
+                const localizedHref = !link.target ? `${getPathname({ href: link.href, locale }).replace(/\/$/, '')}/` : link.href;
+                const normalizedCurrent = pathname === '/' ? '/' : `${pathname.replace(/\/$/, '')}/`;
+                const active = !link.target && (
+                  localizedHref === normalizedCurrent
+                  || (localizedHref !== '/' && normalizedCurrent.startsWith(localizedHref))
+                );
                 return (
-                  <li className="menu-item" key={link.label}>
+                  <li className="menu-item" key={link.key}>
                     <Link
                       target={link.target}
                       rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
@@ -77,7 +92,7 @@ export default function Navbar() {
                       className={`menu-link${active ? ' active' : ''}`}
                       onClick={() => setMenuOpen(false)}
                     >
-                      {link.label}
+                      {t(link.key)}
                     </Link>
                   </li>
                 );
@@ -85,13 +100,25 @@ export default function Navbar() {
             </ul>
           </nav>
           <div className="menu-lang">
-            <span className="menu-lang-label">Language:</span>
+            <span className="menu-lang-label">{common('language')}:</span>
             <div className="menu-lang-options">
-              <button className="menu-lang-btn active" data-lang="en" aria-label="English" type="button">
+              <button
+                className={`menu-lang-btn${locale === 'en' ? ' active' : ''}`}
+                data-lang="en"
+                aria-label="English"
+                type="button"
+                onClick={() => switchLocale('en')}
+              >
                 <span className="lang-flag">🇬🇧</span>
                 <span className="lang-name">English</span>
               </button>
-              <button className="menu-lang-btn" data-lang="tr" aria-label="Türkçe" type="button">
+              <button
+                className={`menu-lang-btn${locale === 'tr' ? ' active' : ''}`}
+                data-lang="tr"
+                aria-label="Türkçe"
+                type="button"
+                onClick={() => switchLocale('tr')}
+              >
                 <span className="lang-flag">🇹🇷</span>
                 <span className="lang-name">Türkçe</span>
               </button>

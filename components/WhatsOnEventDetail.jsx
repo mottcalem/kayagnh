@@ -1,16 +1,18 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import NewsletterSignupButton from '@/components/NewsletterSignupButton';
 
-function EventDetailBody({ event }) {
+function EventDetailBody({ event, locale }) {
   const { detail } = event;
 
   if (event.id === 'jazz-wednesdays') {
     return (
       <p className="whats-on-event-detail-lede">
-        Join us in GNH Bar every Wednesday for live jazz, soul and good vibes from the wonderful{' '}
+        {detail.description || 'Join us in GNH Bar every Wednesday for live jazz, soul and good vibes from the wonderful'}{' '}
+        {locale === 'tr' ? null : (
         <a href="https://jodieshankland.com/" target="_blank" rel="noopener noreferrer">
           Jodie Shankland
         </a>
+        )}
         .
       </p>
     );
@@ -19,12 +21,12 @@ function EventDetailBody({ event }) {
   if (event.id === 'saturday-dj') {
     return (
       <p className="whats-on-event-detail-lede">
-        Join us in{' '}
+        {detail.description || <>Join us in{' '}
         <Link href="/gnh-bar" className="whats-on-event-detail-strong-link">
           <strong>Kaya GNH Bar</strong>
         </Link>{' '}
         every Saturday from 3pm – 8pm for live DJ sessions, playing a range of genres — from funk, to jazz to
-        dance!
+        dance!</>}
       </p>
     );
   }
@@ -32,14 +34,14 @@ function EventDetailBody({ event }) {
   if (event.id === 'day-use') {
     return (
       <div className="whats-on-event-detail-body">
-        <p className="whats-on-event-detail-lede">Available from 9am until 5pm. Rates from £189</p>
+        <p className="whats-on-event-detail-lede">{detail.description || 'Available from 9am until 5pm. Rates from £189'}</p>
         <p className="whats-on-event-detail-enquire">
           <a href="mailto:reservations@kayagnhlondon.com">
-            <strong>Enquire now</strong>
+            <strong>{detail.enquireLabel || 'Enquire now'}</strong>
           </a>
         </p>
         <p className="whats-on-event-detail-lede whats-on-event-detail-lede--bold">
-          <strong>Offer subject to availability.</strong>
+          <strong>{detail.availability || 'Offer subject to availability.'}</strong>
         </p>
       </div>
     );
@@ -102,7 +104,7 @@ function EventDetailCta({ cta, wide = false }) {
   );
 }
 
-export default function WhatsOnEventDetail({ event }) {
+export default function WhatsOnEventDetail({ event, locale = 'en' }) {
   const { detail } = event;
   const image = detail.detailImage || event.image;
   const ctas = detail.ctas ?? (detail.cta ? [detail.cta] : []);
@@ -118,7 +120,7 @@ export default function WhatsOnEventDetail({ event }) {
           {detail.schedule ? (
             <p className="whats-on-event-detail-schedule">{detail.schedule}</p>
           ) : null}
-          <EventDetailBody event={event} />
+          <EventDetailBody event={event} locale={locale} />
           {ctas.length ? (
             <div
               className={`whats-on-event-detail-actions${

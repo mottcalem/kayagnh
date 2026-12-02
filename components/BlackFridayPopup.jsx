@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useLocale } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 const STORAGE_KEY = 'gnh-black-friday-popup';
 
 export default function BlackFridayPopup() {
+  const locale = useLocale();
+  const isTurkish = locale === 'tr';
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -40,24 +43,26 @@ export default function BlackFridayPopup() {
 
   return (
     <div className="bf-popup" role="dialog" aria-modal="true" aria-labelledby="bf-popup-title">
-      <button type="button" className="bf-popup-overlay" aria-label="Close offer" onClick={() => setOpen(false)} />
+      <button type="button" className="bf-popup-overlay" aria-label={isTurkish ? 'Teklifi kapat' : 'Close offer'} onClick={() => setOpen(false)} />
       <div className="bf-popup-content">
-        <button type="button" className="bf-popup-close" aria-label="Close" onClick={() => setOpen(false)}>
+        <button type="button" className="bf-popup-close" aria-label={isTurkish ? 'Kapat' : 'Close'} onClick={() => setOpen(false)}>
           ×
         </button>
         <h2 id="bf-popup-title" className="bf-popup-title">
-          Black Friday Enjoy 25% Off!
+          {isTurkish ? 'Black Friday’e Özel %25 İndirimin Tadını Çıkarın!' : 'Black Friday Enjoy 25% Off!'}
         </h2>
         <img
           className="bf-popup-image"
           src="/img/basic/black-friday-offer.webp"
-          alt="Black Friday offer at Kaya Great Northern Hotel"
+          alt={isTurkish ? "Kaya Great Northern Hotel'da Black Friday teklifi" : 'Black Friday offer at Kaya Great Northern Hotel'}
         />
         <p className="bf-popup-text">
-          Enjoy exclusive booking offer for Kaya Club Rewards members, available from 19–30 November 2026!
+          {isTurkish
+            ? 'Kaya Club Rewards üyelerine özel bu rezervasyon fırsatından 19–30 Kasım 2026 tarihleri arasında yararlanın!'
+            : 'Enjoy exclusive booking offer for Kaya Club Rewards members, available from 19–30 November 2026!'}
         </p>
         <Link href="/offers/kaya-club-rewards-black-friday" className="bf-popup-cta" onClick={() => setOpen(false)}>
-          Read More
+          {isTurkish ? 'Detayları İnceleyin' : 'Read More'}
         </Link>
       </div>
     </div>

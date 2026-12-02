@@ -2,23 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useLocale } from 'next-intl';
 
-const MONTH_NAMES = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const WEEKDAYS = {
+  en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+  tr: ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pa'],
+};
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -34,8 +23,14 @@ const addDays = (date, days) => {
   return d;
 };
 
-const formatDisplay = (date) =>
-  date ? `${pad(date.getDate())} ${SHORT_MONTHS[date.getMonth()]} ${date.getFullYear()}` : 'Select date';
+const formatDisplay = (date, locale) =>
+  date
+    ? new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      }).format(date)
+    : locale === 'tr' ? 'Tarih seçin' : 'Select date';
 
 const formatISO = (date) => (date ? `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` : null);
 
@@ -51,7 +46,7 @@ const CalendarIcon = () => (
   </svg>
 );
 
-function Calendar({ field, view, onNav, onSelect, isDisabled, isSelected, isInRange, today }) {
+function Calendar({ field, view, onNav, onSelect, isDisabled, isSelected, isInRange, today, locale }) {
   const { month, year } = view;
   const firstDay = new Date(year, month, 1).getDay();
   const startOffset = firstDay === 0 ? 6 : firstDay - 1;
@@ -90,14 +85,14 @@ function Calendar({ field, view, onNav, onSelect, isDisabled, isSelected, isInRa
           ‹
         </button>
         <span className="booking-calendar-title">
-          {MONTH_NAMES[month]} {year}
+          {new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(year, month, 1))}
         </span>
         <button type="button" className="booking-calendar-nav" onClick={() => onNav(field, 1)}>
           ›
         </button>
       </div>
       <div className="booking-calendar-weekdays">
-        {WEEKDAYS.map((d) => (
+        {WEEKDAYS[locale].map((d) => (
           <span key={d}>{d}</span>
         ))}
       </div>
@@ -107,6 +102,8 @@ function Calendar({ field, view, onNav, onSelect, isDisabled, isSelected, isInRa
 }
 
 export default function BookingWidget() {
+  const locale = useLocale();
+  const isTr = locale === 'tr';
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [adults, setAdults] = useState(2);
@@ -226,21 +223,38 @@ export default function BookingWidget() {
     const totalGuests = adults + children;
     const ages = childAges.join(',');
     const url = `https://book.kayagnhlondon.com/bv3/search?search={"checkin_date":"${checkinDate}","checkout_date":"${checkoutDate}","room_count":1,"total_adult":${adults},"total_child":${children},"rooms":[{"adult_count":"${adults}","guest_count":${totalGuests},"child_count":"${children}","child_ages":[${ages}]}]}`;
-    window.open(url, '_blank');
+    window.dispatchEvent(new CustomEvent('kaya:analytics', {
+      detail: { name: 'reservation_outbound', params: { locale, source: 'booking_widget' } },
+    }));
+    const bookingLink = document.createElement('a');
+    bookingLink.href = url;
+    bookingLink.target = '_blank';
+    bookingLink.rel = 'noopener noreferrer';
+    bookingLink.dataset.kayaAnalyticsSkip = 'true';
+    document.body.appendChild(bookingLink);
+    bookingLink.click();
+    bookingLink.remove();
+  };
+
+  const openBooking = () => {
+    setOpen(true);
+    window.dispatchEvent(new CustomEvent('kaya:analytics', {
+      detail: { name: 'booking_widget_open', params: { locale } },
+    }));
   };
 
   if (!mounted) return null;
 
   return createPortal(
     <>
-      <button className="book-now-btn" id="bookNowBtn" aria-label="Book Now" type="button" onClick={() => setOpen(true)}>
+      <button className="book-now-btn" id="bookNowBtn" aria-label={isTr ? 'Rezervasyon Yap' : 'Book Now'} type="button" onClick={openBooking}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
           <line x1="16" y1="2" x2="16" y2="6" />
           <line x1="8" y1="2" x2="8" y2="6" />
           <line x1="3" y1="10" x2="21" y2="10" />
         </svg>
-        <span>Book Now</span>
+        <span>{isTr ? 'Rezervasyon Yap' : 'Book Now'}</span>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5">
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
@@ -249,7 +263,7 @@ export default function BookingWidget() {
       <div className={`booking-popup${open ? ' active' : ''}`} id="bookingPopup">
         <div className="booking-popup-overlay" onClick={() => setOpen(false)} />
         <div className="booking-popup-content">
-          <button className="booking-popup-close" aria-label="Close booking form" type="button" onClick={() => setOpen(false)}>
+          <button className="booking-popup-close" aria-label={isTr ? 'Rezervasyon formunu kapat' : 'Close booking form'} type="button" onClick={() => setOpen(false)}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>
@@ -258,18 +272,20 @@ export default function BookingWidget() {
             <div className="booking-popup-image" />
             <div className="booking-popup-form-wrap">
               <div className="booking-popup-form-header">
-                <h3 className="booking-popup-form-title">Book Your Stay</h3>
-                <p className="booking-popup-form-subtitle">Experience the original railway hotel</p>
+                <h3 className="booking-popup-form-title">{isTr ? 'Konaklamanızı Planlayın' : 'Book Your Stay'}</h3>
+                <p className="booking-popup-form-subtitle">
+                  {isTr ? 'King’s Cross ve Eurostar bağlantılı St. Pancras’ın kalbinde konaklayın' : 'Stay in the heart of King’s Cross St Pancras'}
+                </p>
               </div>
               <form className="booking-form" onSubmit={handleSubmit} noValidate>
                 <div className="booking-form-row" ref={datesRef}>
                   <div className="booking-form-group booking-date-field">
-                    <label className="booking-form-label">Check-In</label>
+                    <label className="booking-form-label">{isTr ? 'Giriş' : 'Check-In'}</label>
                     <div
                       className={`booking-date-trigger${openCalendar === 'checkin' ? ' active' : ''}`}
                       onClick={() => handleTriggerClick('checkin')}
                     >
-                      <span className={`booking-date-value${checkin ? '' : ' placeholder'}`}>{formatDisplay(checkin)}</span>
+                      <span className={`booking-date-value${checkin ? '' : ' placeholder'}`}>{formatDisplay(checkin, locale)}</span>
                       <CalendarIcon />
                     </div>
                     {openCalendar === 'checkin' && (
@@ -277,6 +293,7 @@ export default function BookingWidget() {
                         field="checkin"
                         view={view.checkin}
                         today={today}
+                        locale={locale}
                         onNav={handleNav}
                         onSelect={(date) => selectDate('checkin', date)}
                         isDisabled={(date) => date <= today}
@@ -286,12 +303,12 @@ export default function BookingWidget() {
                     )}
                   </div>
                   <div className="booking-form-group booking-date-field">
-                    <label className="booking-form-label">Check-Out</label>
+                    <label className="booking-form-label">{isTr ? 'Çıkış' : 'Check-Out'}</label>
                     <div
                       className={`booking-date-trigger${openCalendar === 'checkout' ? ' active' : ''}`}
                       onClick={() => handleTriggerClick('checkout')}
                     >
-                      <span className={`booking-date-value${checkout ? '' : ' placeholder'}`}>{formatDisplay(checkout)}</span>
+                      <span className={`booking-date-value${checkout ? '' : ' placeholder'}`}>{formatDisplay(checkout, locale)}</span>
                       <CalendarIcon />
                     </div>
                     {openCalendar === 'checkout' && (
@@ -299,6 +316,7 @@ export default function BookingWidget() {
                         field="checkout"
                         view={view.checkout}
                         today={today}
+                        locale={locale}
                         onNav={handleNav}
                         onSelect={(date) => selectDate('checkout', date)}
                         isDisabled={(date) => date <= (checkin || today)}
@@ -311,7 +329,7 @@ export default function BookingWidget() {
 
                 <div className="booking-form-row">
                   <div className="booking-form-group">
-                    <label className="booking-form-label">Adults</label>
+                    <label className="booking-form-label">{isTr ? 'Yetişkin' : 'Adults'}</label>
                     <div className="booking-stepper">
                       <button type="button" className="booking-stepper-btn" onClick={() => setAdults(Math.max(1, adults - 1))}>
                         −
@@ -323,7 +341,7 @@ export default function BookingWidget() {
                     </div>
                   </div>
                   <div className="booking-form-group">
-                    <label className="booking-form-label">Children</label>
+                    <label className="booking-form-label">{isTr ? 'Çocuk' : 'Children'}</label>
                     <div className="booking-stepper">
                       <button type="button" className="booking-stepper-btn" onClick={() => setChildCount(children - 1)}>
                         −
@@ -339,7 +357,7 @@ export default function BookingWidget() {
                 <div className="booking-child-ages">
                   {childAges.map((age, index) => (
                     <div className="booking-child-age-row" key={`child-${index}`}>
-                      <span className="booking-child-age-label">Child {index + 1} Age</span>
+                      <span className="booking-child-age-label">{isTr ? `${index + 1}. Çocuk Yaşı` : `Child ${index + 1} Age`}</span>
                       <select
                         value={age}
                         onChange={(e) => {
@@ -364,13 +382,16 @@ export default function BookingWidget() {
                     </svg>
                   </div>
                   <span className="booking-kaya-club-text">
-                    Enjoy <strong>5% discount</strong>, <strong>3% MoneyPoints</strong> and many more privileges by becoming a{' '}
-                    <strong>KAYA CLUB</strong> member during booking!
+                    {isTr ? (
+                      <>Rezervasyon sırasında <strong>KAYA CLUB</strong> üyesi olun; <strong>%5 indirim</strong>, <strong>%3 ParaPuan</strong> ve daha birçok ayrıcalıktan yararlanın.</>
+                    ) : (
+                      <>Enjoy <strong>5% discount</strong>, <strong>3% MoneyPoints</strong> and many more privileges by becoming a <strong>KAYA CLUB</strong> member during booking!</>
+                    )}
                   </span>
                 </div>
 
                 <button type="submit" className="booking-form-submit">
-                  <span>Book Now</span>
+                  <span>{isTr ? 'Rezervasyon Yap' : 'Book Now'}</span>
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>

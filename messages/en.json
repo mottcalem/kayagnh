@@ -1,0 +1,65 @@
+{
+  "Common": {
+    "book": "Book a room",
+    "learnMore": "Discover More",
+    "readMore": "Read More",
+    "contact": "Contact",
+    "close": "Close",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "Nav": {
+    "home": "Home",
+    "rooms": "Our Rooms",
+    "gnhBar": "GNH Bar & Terrace",
+    "rails": "RAILS Restaurant",
+    "meetings": "Meetings & Events",
+    "festive": "Festive Season 2026",
+    "weddings": "Weddings",
+    "club": "KAYA CLUB",
+    "offers": "Special Offers",
+    "blog": "Blog",
+    "whatsOn": "What's On",
+    "guide": "Local Guide",
+    "contact": "Contact",
+    "faqs": "FAQs"
+  },
+  "Footer": {
+    "description": "Since 1854, a beautifully connected London icon at the heart of King's Cross St Pancras.",
+    "quickLinks": "Quick Links",
+    "more": "More",
+    "newsletter": "Be the first to hear about exclusive offers, events, and happenings.",
+    "emailPlaceholder": "Your email address",
+    "subscribe": "Subscribe",
+    "rights": "All rights reserved.",
+    "privacySettings": "Cookie preferences"
+  },
+  "Home": {
+    "storyTag": "Our Story",
+    "storyTitle": "A London icon since 1854",
+    "storyP1": "Since 1854, Kaya Great Northern Hotel has welcomed discerning travellers with warm hospitality, timeless character and contemporary comfort.",
+    "storyP2": "Perfectly positioned between King's Cross and St Pancras International, the hotel offers effortless access to London Underground connections, national rail services and Eurostar.",
+    "storyQuote": "Where classic character meets boutique comfort in the heart of London.",
+    "roomsTag": "Accommodation",
+    "roomsTitle": "Our Rooms",
+    "roomsDescription": "Beautifully designed to emphasise space, comfort and the character of our Victorian heritage.",
+    "diningTag": "Dining",
+    "diningText": "Our restaurants and bars offer a vibrant contemporary setting for coffee, cocktails, afternoon tea and memorable dining.",
+    "offersTag": "Offers & Events",
+    "offersTitle": "Experiences Worth Travelling For"
+  },
+  "Consent": {
+    "title": "Your privacy choices",
+    "description": "We use optional analytics and marketing cookies to understand site usage and improve our communications. You can accept, reject or customise them.",
+    "necessary": "Necessary",
+    "necessaryDescription": "Required for the website and your privacy preferences to work.",
+    "analytics": "Analytics",
+    "analyticsDescription": "Helps us understand visits and improve the website.",
+    "marketing": "Marketing",
+    "marketingDescription": "Allows advertising performance measurement, including Meta Pixel.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "save": "Save choices",
+    "settings": "Customise"
+  }
+}

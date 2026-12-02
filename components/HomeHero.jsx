@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { useLocale } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 const SLIDES = [
   {
@@ -40,9 +41,9 @@ const SLIDES = [
     subtitle: 'A vibrant space in the heart of London',
     actions: (
       <>
-        <a href="/rails-restaurant" className="btn btn-primary">
+        <Link href="/rails-restaurant" className="btn btn-primary">
           Discover Dining
-        </a>
+        </Link>
         <Link href="/special-offers" className="btn btn-outline">
           View Offers
         </Link>
@@ -74,21 +75,64 @@ const SLIDES = [
   },
 ];
 
+const TURKISH_SLIDES = [
+  {
+    type: 'video',
+    indicatorLabel: 'Video tanıtımı',
+    title: <>Kusursuz Bağlantılar,<br />Zahmetsiz Şıklık</>,
+    subtitle: "King’s Cross St Pancras’ın kalbinde, Eurostar’a kolay erişim",
+    actions: (
+      <>
+        <a href="#rooms" className="btn btn-primary">Odaları Keşfedin</a>
+        <a href="#story" className="btn btn-outline">Hikâyemizi Keşfedin</a>
+      </>
+    ),
+  },
+  {
+    type: 'image',
+    bg: '/img/basic/ZDA_6276.webp',
+    indicatorLabel: 'GNH Bar ve Teras',
+    title: <>Klasiğin Butik<br />Zarafetle Buluştuğu Yer</>,
+    subtitle: 'Londra’nın kalbinde capcanlı bir buluşma noktası',
+    actions: (
+      <>
+        <Link href="/rails-restaurant" className="btn btn-primary">Lezzetleri Keşfedin</Link>
+        <Link href="/special-offers" className="btn btn-outline">Teklifleri İnceleyin</Link>
+      </>
+    ),
+  },
+  {
+    type: 'image',
+    bg: '/img/basic/Heritage-Room-3.jpg',
+    indicatorLabel: 'Heritage Odalar',
+    title: <>Londra’nın İlk<br />İstasyon Otellerinden</>,
+    subtitle: 'Viktorya ihtişamı modern konforla buluşuyor',
+    actions: (
+      <>
+        <a href="#rooms" className="btn btn-primary">Odaları İnceleyin</a>
+        <a href="#story" className="btn btn-outline">Tarihimizi Keşfedin</a>
+      </>
+    ),
+  },
+];
+
 export default function HomeHero() {
+  const locale = useLocale();
+  const slides = locale === 'tr' ? TURKISH_SLIDES : SLIDES;
   const [currentSlide, setCurrentSlide] = useState(0);
   const [loadedBgs, setLoadedBgs] = useState({});
   const videoRef = useRef(null);
   const posterRef = useRef(null);
 
   const goToSlide = useCallback((index) => {
-    setCurrentSlide((index + SLIDES.length) % SLIDES.length);
-  }, []);
+    setCurrentSlide((index + slides.length) % slides.length);
+  }, [slides.length]);
 
   const nextSlide = useCallback(() => goToSlide(currentSlide + 1), [currentSlide, goToSlide]);
   const prevSlide = useCallback(() => goToSlide(currentSlide - 1), [currentSlide, goToSlide]);
 
   useEffect(() => {
-    SLIDES.forEach((slide, index) => {
+    slides.forEach((slide, index) => {
       if (slide.type !== 'image' || !slide.bg) return;
       const img = new Image();
       img.onload = () => {
@@ -96,7 +140,7 @@ export default function HomeHero() {
       };
       img.src = slide.bg;
     });
-  }, []);
+  }, [slides]);
 
   useEffect(() => {
     const heroVideo = videoRef.current;
@@ -145,9 +189,9 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <section className="hero" id="hero" aria-label="Hero">
+    <section className="hero" id="hero" aria-label={locale === 'tr' ? 'Ana tanıtım' : 'Hero'}>
       <div className="hero-slider" id="heroSlider">
-        {SLIDES.map((slide, index) => {
+        {slides.map((slide, index) => {
           const isActive = currentSlide === index;
           const isVideo = slide.type === 'video';
 
@@ -172,7 +216,7 @@ export default function HomeHero() {
                     loop
                     playsInline
                     poster="/img/basic/gnh-hero-exterior-1600_3.webp"
-                    aria-label="Welcome to Kaya Great Northern Hotel"
+                    aria-label={locale === 'tr' ? "Kaya Great Northern Hotel'a hoş geldiniz" : 'Welcome to Kaya Great Northern Hotel'}
                   >
                     <source src="/img/basic/video.mp4" type="video/mp4" />
                   </video>
@@ -196,7 +240,7 @@ export default function HomeHero() {
         type="button"
         className="hero-arrow hero-arrow--prev"
         id="heroPrev"
-        aria-label="Previous slide"
+        aria-label={locale === 'tr' ? 'Önceki slayt' : 'Previous slide'}
         onClick={prevSlide}
       >
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
@@ -207,7 +251,7 @@ export default function HomeHero() {
         type="button"
         className="hero-arrow hero-arrow--next"
         id="heroNext"
-        aria-label="Next slide"
+        aria-label={locale === 'tr' ? 'Sonraki slayt' : 'Next slide'}
         onClick={nextSlide}
       >
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
@@ -215,8 +259,8 @@ export default function HomeHero() {
         </svg>
       </button>
 
-      <div className="hero-indicators" id="heroIndicators" role="tablist" aria-label="Slide navigation">
-        {SLIDES.map((slide, index) => (
+      <div className="hero-indicators" id="heroIndicators" role="tablist" aria-label={locale === 'tr' ? 'Slaytlar' : 'Slide navigation'}>
+        {slides.map((slide, index) => (
           <button
             key={slide.indicatorLabel}
             type="button"

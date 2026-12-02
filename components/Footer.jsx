@@ -1,9 +1,16 @@
 'use client';
 
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { FOOTER_MORE, FOOTER_QUICK, SITE } from '@/lib/site';
+import { openPrivacySettings } from '@/lib/analytics/consent';
 
 export default function Footer() {
+  const locale = useLocale();
+  const t = useTranslations('Footer');
+  const nav = useTranslations('Nav');
+  const labelFor = (link) => (link.key ? nav(link.key) : link.labels[locale]);
+
   return (
     <footer className="footer" id="contact" aria-label="Footer">
       <div className="footer-bg-pattern" />
@@ -14,40 +21,48 @@ export default function Footer() {
               <img src="/img/basic/logo.webp" alt="Kaya GNH" className="footer-logo-img" width={380} height={120} />
             </div>
             <p className="footer-desc">
-              Since 1854, the original railway hotel. Beautifully connected at the heart of King&apos;s Cross St Pancras.
+              {t('description')}
             </p>
           </div>
           <div className="footer-links reveal">
-            <h4 className="footer-heading">Quick Links</h4>
+            <h4 className="footer-heading">{t('quickLinks')}</h4>
             <ul>
               {FOOTER_QUICK.map((l) => (
-                <li key={l.href + l.label}>
-                  <Link target={l.target} rel={l.target === '_blank' ? 'noopener noreferrer' : undefined} href={l.href}>{l.label}</Link>
+                <li key={l.href + l.key}>
+                  <Link target={l.target} rel={l.target === '_blank' ? 'noopener noreferrer' : undefined} href={l.href}>{labelFor(l)}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div className="footer-links reveal">
-            <h4 className="footer-heading">More</h4>
+            <h4 className="footer-heading">{t('more')}</h4>
             <ul>
               {FOOTER_MORE.map((l) => (
-                <li key={l.href + l.label}>
+                <li key={l.href + (l.key || l.labels.en)}>
                   <Link
                     href={l.href}
                     target={l.target}
                     rel={l.target === '_blank' ? 'noopener noreferrer' : undefined}
                   >
-                    {l.label}
+                    {labelFor(l)}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
           <div className="footer-newsletter reveal" id="newsletter">
-            <p className="newsletter-text">Be the first to hear about exclusive offers, events, and happenings.</p>
-            <form className="newsletter-form" action="#" method="post" onSubmit={(e) => e.preventDefault()}>
-              <input type="email" className="newsletter-input" placeholder="Your email address" required aria-label="Email" />
-              <button type="submit" className="newsletter-btn">Subscribe</button>
+            <p className="newsletter-text">{t('newsletter')}</p>
+            <form
+              className="newsletter-form"
+              action="#"
+              method="post"
+              onSubmit={(e) => {
+                e.preventDefault();
+                window.dispatchEvent(new CustomEvent('kaya:analytics', { detail: { name: 'newsletter_submit' } }));
+              }}
+            >
+              <input type="email" className="newsletter-input" placeholder={t('emailPlaceholder')} required aria-label="Email" />
+              <button type="submit" className="newsletter-btn">{t('subscribe')}</button>
             </form>
             <div className="footer-partners">
               <div className="footer-partner-item">
@@ -77,8 +92,15 @@ export default function Footer() {
         </div>
         <div className="footer-legal">
           <p>
-            &copy; {new Date().getFullYear()} Kaya Great Northern Hotel. Part of <strong>Kaya Hotels &amp; Resorts</strong>. All rights reserved.
+            &copy; {new Date().getFullYear()} Kaya Great Northern Hotel. <strong>Kaya Hotels &amp; Resorts</strong>. {t('rights')}
           </p>
+          <button
+            type="button"
+            className="footer-privacy-button"
+            onClick={openPrivacySettings}
+          >
+            {t('privacySettings')}
+          </button>
         </div>
       </div>
     </footer>

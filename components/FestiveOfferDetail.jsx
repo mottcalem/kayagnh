@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 function FestiveOfferCta({ cta }) {
   const className = 'btn btn-whats-on-detail';
@@ -18,7 +18,8 @@ function FestiveOfferCta({ cta }) {
   );
 }
 
-export default function FestiveOfferDetail({ offer }) {
+export default function FestiveOfferDetail({ offer, locale = 'en' }) {
+  const isTr = locale === 'tr';
   return (
     <section
       className={`section whats-on-event-detail festive-offer-detail editorial-intro--top${
@@ -69,15 +70,15 @@ export default function FestiveOfferDetail({ offer }) {
           ) : null}
         </div>
       </div>
-      <section className="section festive-season-contact" aria-label="Festive enquiries">
+      <section className="section festive-season-contact" aria-label={isTr ? 'Yılbaşı dönemi talepleri' : 'Festive enquiries'}>
         <div className="container">
           <div className="section-header reveal">
-            <span className="section-tag">Connect</span>
-            <h2 className="section-title">Connect with Kaya GNH</h2>
+            <span className="section-tag">{isTr ? 'İletişim' : 'Connect'}</span>
+            <h2 className="section-title">{isTr ? 'Kaya GNH ile İletişime Geçin' : 'Connect with Kaya GNH'}</h2>
             <div className="title-ornament" />
             <div className="editorial-intro-actions festive-season-actions--centered">
               <Link className="btn btn-primary" href="/contact">
-                Get in touch
+                {isTr ? 'Bize Ulaşın' : 'Get in touch'}
               </Link>
             </div>
           </div>
