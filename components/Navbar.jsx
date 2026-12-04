@@ -119,7 +119,12 @@ export default function Navbar() {
                 type="button"
                 onClick={() => switchLocale('tr')}
               >
-                <img className="lang-flag" src="/img/flags/tr.svg" alt="" aria-hidden="true" />
+                <svg className="lang-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+                  <rect width="60" height="40" fill="#E30A17" />
+                  <circle cx="23" cy="20" r="10" fill="#fff" />
+                  <circle cx="26" cy="20" r="8" fill="#E30A17" />
+                  <path fill="#fff" d="m35 14.5 1.3 4 4.2.1-3.4 2.4 1.2 4-3.3-2.5-3.4 2.5 1.3-4-3.4-2.4 4.2-.1z" />
+                </svg>
                 <span className="lang-name">Türkçe</span>
               </button>
             </div>
