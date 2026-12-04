@@ -78,15 +78,18 @@ export default async function HomePage() {
               {tr ? (
                 <>
                   <p className="story-text">
-                    Londra’nın <strong>ilk istasyon otellerinden</strong> birine hoş geldiniz. Kaya Great Northern Hotel,
-                    1854’ten bu yana seçkin misafirlerine unutulmaz deneyimler sunuyor. <strong>Great Northern Railway</strong> şirketinin Yorkshire ve Lincolnshire hattına hizmet veren otellerinin en görkemlisi olarak inşa edilen
-                    bu eşsiz yapı, döneminin ihtişamını günümüze taşıyor.
+                    1854’ten bu yana yolculuklarınıza eşlik ediyor, Londra’nın kalbinde sizlere unutulmaz anlar yaşatıyoruz.
                   </p>
                   <p className="story-text">
-                    Yüksek dikdörtgen pencereleri ve zarif süslemeleriyle İtalyan üslubundaki tuğla cephemiz,
-                    <strong> Viktorya mirasımızın</strong> simgesidir. King’s Cross ile St Pancras istasyonlarının arasında
-                    yer alan otelimizden Londra’nın kalbine, Birleşik Krallık’ın kuzeyine ve Eurostar’a kolay erişimle
-                    Fransa ile Avrupa’ya rahatça ulaşabilirsiniz.
+                    Otelimiz, King’s Cross ve Eurostar bağlantılı St. Pancras istasyonlarının hemen yanında yer almaktadır.
+                    Buradan İngiltere’nin dört bir yanına trenle ulaşabilir, Paris ve Brüksel’e kolayca seyahat edebilirsiniz.
+                    Ayrıca altı farklı hattın geçtiği King’s Cross St. Pancras, Londra’nın en büyük metro merkezi olup
+                    şehrin her köşesine doğrudan bağlantı sunar.
+                  </p>
+                  <p className="story-text">
+                    Tarihi dokusu ve modern konforu buluşturan Kaya Great Northern Hotel, yolculuğunuzun ardından huzurla
+                    dinlenebileceğiniz sıcacık bir mola noktasıdır. Londra’yı doyasıya yaşarken kendinizi evinizde
+                    hissetmeniz için buradayız.
                   </p>
                 </>
               ) : (
