@@ -10165,22 +10165,24 @@ body:has(.legal-section--top) .nav-logo-sticky {
     }
 
     .menu-overlay-bg {
-        transform: none;
+        transition: none;
     }
 
     .menu-overlay.active .menu-overlay-bg {
-        transform: none;
+        transform: scaleY(1);
     }
 
     .menu-overlay-content {
-        opacity: 1;
-        transform: none;
         transition: none;
     }
 
     .menu-item {
+        transition: none;
+    }
+
+    .menu-overlay.active .menu-item {
         opacity: 1;
-        transform: none;
+        transform: translateY(0);
     }
 }
 
