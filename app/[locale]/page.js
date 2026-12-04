@@ -268,29 +268,6 @@ export default async function HomePage() {
               </div>
             </article>
 
-            <article className="offer-card reveal">
-              <div className="offer-image">
-                <img
-                  src="/img/basic/black-friday-offer.webp"
-                  alt={tr ? "Kaya Great Northern Hotel'da Black Friday'e özel %25 indirim" : 'Black Friday 25% off at Kaya Great Northern Hotel'}
-                  loading="lazy"
-                  width={1254}
-                  height={1254}
-                />
-              </div>
-              <div className="offer-content">
-                <span className="offer-category">Black Friday</span>
-                <h3 className="offer-title">{tr ? 'Black Friday Teklifi: %25 İndirim' : 'Black Friday Offer: Enjoy 25% Off'}</h3>
-                <p className="offer-desc">
-                  {tr
-                    ? 'Kaya Club üyelerine özel: En İyi Mevcut Fiyat üzerinden %25 indirim. 19–30 Kasım 2026 tarihleri arasında rezervasyon yapabilirsiniz.'
-                    : 'An exclusive offer for Kaya Club members — 25% off our Best Available Rate, bookable 19–30 November 2026.'}
-                </p>
-                <Link href="/offers/kaya-club-rewards-black-friday" className="offer-link">
-                  {tr ? 'Detayları İnceleyin →' : 'Read More →'}
-                </Link>
-              </div>
-            </article>
           </div>
 
           <div className="offers-grid">

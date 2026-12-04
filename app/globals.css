@@ -1794,7 +1794,8 @@ p {
 
 .offers-lead {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
     gap: 28px;
     margin-top: 10px;
     margin-bottom: 28px;
