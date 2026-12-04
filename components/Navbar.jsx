@@ -109,7 +109,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => switchLocale('en')}
               >
-                <span className="lang-flag">🇬🇧</span>
+                <img className="lang-flag" src="/img/flags/gb.svg" alt="" aria-hidden="true" />
                 <span className="lang-name">English</span>
               </button>
               <button
@@ -119,7 +119,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => switchLocale('tr')}
               >
-                <span className="lang-flag">🇹🇷</span>
+                <img className="lang-flag" src="/img/flags/tr.svg" alt="" aria-hidden="true" />
                 <span className="lang-name">Türkçe</span>
               </button>
             </div>

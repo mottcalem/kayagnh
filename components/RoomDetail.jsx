@@ -25,7 +25,7 @@ const detailCopy = {
     metaLabels: ['Banyo', 'Kapasite', 'Yatak'],
     detail: 'Detay',
     gallery: 'galerisi',
-    book: 'Bu Odayı Rezerve Edin',
+    book: 'Rezervasyon Yap',
     essentials: 'Oda Olanakları',
     goodToKnow: 'Bilmeniz Gerekenler',
     closeEssentials: 'Oda olanaklarını kapat',

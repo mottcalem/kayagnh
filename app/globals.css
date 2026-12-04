@@ -862,8 +862,11 @@ p {
 }
 
 .lang-flag {
-    font-size: 0.95rem;
-    line-height: 1;
+    display: block;
+    width: 18px;
+    height: 12px;
+    object-fit: cover;
+    border-radius: 1px;
 }
 
 .lang-name {
