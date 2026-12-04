@@ -42,14 +42,20 @@ export default async function HomePage() {
       <BlackFridayPopup />
 
       {/* Story */}
-      <section className="section story" id="story" aria-label={tr ? 'Hikâyemiz' : 'Our Story'}>
+      <section className="section story" id="story" aria-label={tr ? 'Hikayemiz' : 'Our Story'}>
         <div className="container">
           <div className="story-section-header">
-            <span className="section-tag">{tr ? 'Hikâyemiz' : 'Our Story'}</span>
+            {!tr ? <span className="section-tag">Our Story</span> : null}
             <h2 className="section-title">
-              {tr ? 'Londra’nın İlk' : 'The Original'}
-              <br />
-              {tr ? 'İstasyon Otellerinden' : 'Railway Hotel'}
+              {tr ? (
+                'Hikayemiz'
+              ) : (
+                <>
+                  The Original
+                  <br />
+                  Railway Hotel
+                </>
+              )}
             </h2>
             <div className="title-ornament" />
           </div>
@@ -81,15 +87,15 @@ export default async function HomePage() {
                     1854’ten bu yana yolculuklarınıza eşlik ediyor, Londra’nın kalbinde sizlere unutulmaz anlar yaşatıyoruz.
                   </p>
                   <p className="story-text">
-                    Otelimiz, King’s Cross ve Eurostar bağlantılı St. Pancras istasyonlarının hemen yanında yer almaktadır.
-                    Buradan İngiltere’nin dört bir yanına trenle ulaşabilir, Paris ve Brüksel’e kolayca seyahat edebilirsiniz.
-                    Ayrıca altı farklı hattın geçtiği King’s Cross St. Pancras, Londra’nın en büyük metro merkezi olup
-                    şehrin her köşesine doğrudan bağlantı sunar.
+                    Otelimiz, <strong>King’s Cross ve Eurostar bağlantılı</strong> St. Pancras istasyonlarının hemen yanında
+                    yer almaktadır. Buradan İngiltere’nin dört bir yanına trenle ulaşabilir, Paris ve Brüksel’e kolayca
+                    seyahat edebilirsiniz. Ayrıca altı farklı hattın geçtiği King’s Cross St. Pancras, Londra’nın en büyük
+                    metro merkezi olup şehrin her köşesine doğrudan bağlantı sunar.
                   </p>
                   <p className="story-text">
-                    Tarihi dokusu ve modern konforu buluşturan Kaya Great Northern Hotel, yolculuğunuzun ardından huzurla
-                    dinlenebileceğiniz sıcacık bir mola noktasıdır. Londra’yı doyasıya yaşarken kendinizi evinizde
-                    hissetmeniz için buradayız.
+                    Tarihi dokusu ve modern konforu buluşturan <strong>Kaya Great Northern Hotel</strong>, yolculuğunuzun
+                    ardından huzurla dinlenebileceğiniz sıcacık bir mola noktasıdır. Londra’yı doyasıya yaşarken kendinizi
+                    evinizde hissetmeniz için buradayız.
                   </p>
                 </>
               ) : (
