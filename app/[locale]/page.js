@@ -4,7 +4,6 @@ import HomeHero from '@/components/HomeHero';
 import HomeRoomsGrid from '@/components/HomeRoomsGrid';
 import HomeTestimonials from '@/components/HomeTestimonials';
 import KayaClubRibbon from '@/components/KayaClubRibbon';
-import BlackFridayPopup from '@/components/BlackFridayPopup';
 import { getRouteMetadata } from '@/lib/seo-metadata';
 
 export async function generateMetadata() {
@@ -39,7 +38,6 @@ export default async function HomePage() {
   return (
     <>
       <HomeHero />
-      <BlackFridayPopup />
 
       {/* Story */}
       <section className="section story" id="story" aria-label={tr ? 'Hikayemiz' : 'Our Story'}>
