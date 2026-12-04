@@ -42,10 +42,6 @@ export const routing = defineRouting({
       en: '/events/christmas-day-at-gnh',
       tr: '/etkinlikler/gnhde-noel-gunu',
     },
-    '/offers/kaya-club-rewards-black-friday': {
-      en: '/offers/kaya-club-rewards-black-friday',
-      tr: '/teklifler/kaya-club-black-friday-kampanyasi',
-    },
     '/events/nyedinnerjazz': { en: '/events/nyedinnerjazz', tr: '/etkinlikler/yilbasi-aksam-yemegi-ve-caz' },
   },
 });

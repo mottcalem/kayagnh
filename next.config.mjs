@@ -18,6 +18,16 @@ const nextConfig = {
       { source: '/contact', destination: '/contact-us/', permanent: true },
       { source: '/faqs', destination: '/frequently-asked-questions/', permanent: true },
       { source: '/privacy-policy', destination: '/privacy-notice/', permanent: true },
+      {
+        source: '/offers/kaya-club-rewards-black-friday',
+        destination: '/special-offers/',
+        permanent: true,
+      },
+      {
+        source: '/tr/teklifler/kaya-club-black-friday-kampanyasi',
+        destination: '/tr/teklifler/',
+        permanent: true,
+      },
       { source: '/blogs/:slug', destination: '/blogs-en/:slug/', permanent: true },
       { source: '/whats-on/jazz-wednesdays', destination: '/events/gnhbar-jazz/', permanent: true },
       { source: '/whats-on/rails-afternoon-tea', destination: '/events/rails-afternoon-tea/', permanent: true },
