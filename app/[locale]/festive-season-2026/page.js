@@ -3,8 +3,6 @@ import { getLocale } from 'next-intl/server';
 import { GIFT_VOUCHERS_URL } from '@/lib/site';
 import { getRouteMetadata } from '@/lib/seo-metadata';
 
-const WP_UPLOADS = 'https://kayagnhlondon.com/wp-content/uploads';
-
 export async function generateMetadata() {
   const locale = await getLocale();
   const isTr = locale === 'tr';
@@ -20,12 +18,12 @@ export async function generateMetadata() {
 
 const brochureLinks = [
   {
-    href: `${WP_UPLOADS}/2020/06/ChristmasBrochure2026-KayaGNH.pdf`,
+    href: '/ChristmasBrochure2026-KayaGNH.pdf',
     label: 'Christmas Brochure',
     external: true,
   },
   {
-    href: `${WP_UPLOADS}/2020/06/FestiveSeatedAlaCarte2026-Kaya-GNH.pdf`,
+    href: '/FestiveSeatedAlaCarte2026-Kaya-GNH.pdf',
     label: 'Festive Menu – Groups Over 6',
     external: true,
   },
