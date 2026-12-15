@@ -123,7 +123,7 @@ export default function RoomDetail({ room, locale = 'en' }) {
             <div className="book-direct-editorial-actions reveal">
               <ul>
                 <li>En iyi müsait fiyat</li>
-                <li>Üyelere özel %5 indirim</li>
+                <li>Üyelere özel %10 indirim</li>
                 <li>Esnek iptal olanağı</li>
                 <li>Kaya Club ödülleri</li>
               </ul>

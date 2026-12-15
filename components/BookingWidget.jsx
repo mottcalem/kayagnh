@@ -383,9 +383,9 @@ export default function BookingWidget() {
                   </div>
                   <span className="booking-kaya-club-text">
                     {isTr ? (
-                      <>Rezervasyon sırasında <strong>KAYA CLUB</strong> üyesi olun; <strong>%5 indirim</strong>, <strong>%3 ParaPuan</strong> ve daha birçok ayrıcalıktan yararlanın.</>
+                      <>Rezervasyon sırasında <strong>Kaya Club Rewards</strong> üyesi olun; <strong>%10 indirim</strong>, <strong>%3 ParaPuan</strong> ve daha birçok ayrıcalıktan yararlanın.</>
                     ) : (
-                      <>Enjoy <strong>5% discount</strong>, <strong>3% MoneyPoints</strong> and many more privileges by becoming a <strong>KAYA CLUB</strong> member during booking!</>
+                      <>Enjoy <strong>10% off</strong>, <strong>3% MoneyPoints</strong>, and many more privileges by becoming a <strong>Kaya Club Rewards</strong> member during booking!</>
                     )}
                   </span>
                 </div>

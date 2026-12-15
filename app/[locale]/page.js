@@ -278,7 +278,7 @@ export default async function HomePage() {
                     <div className="placeholder-content">
                       <img
                         src="/img/basic/KAYA-CLUB-SAYFASI-LOGO-DEGISIMI.webp"
-                        alt="KAYA CLUB"
+                        alt="Kaya Club Rewards"
                         className="placeholder-logo"
                         width={150}
                         height={45}
@@ -289,9 +289,9 @@ export default async function HomePage() {
                 </div>
                 <div className="offer-content">
                   <span className="offer-category">{tr ? 'Üyelik' : 'Membership'}</span>
-                  <h3 className="offer-title">{tr ? 'KAYA CLUB Sadakat Programı' : 'KAYA CLUB Loyalty'}</h3>
+                  <h3 className="offer-title">Kaya Club Rewards</h3>
                   <p className="offer-desc">
-                    {tr ? 'Hoş geldiniz bonusu, %5 indirim, %3 MoneyPoints ve öncelikli bilgilendirmeler gibi ayrıcalıklar.' : 'Exclusive benefits: Welcome bonus, 5% discount, 3% MoneyPoints, and priority updates.'}
+                    {tr ? 'Londra şehir otelimizde %10 rezervasyon indirimi, %3 ParaPuan ve diğer üyelik ayrıcalıkları.' : 'Enjoy 10% off bookings at our London city hotel, 3% MoneyPoints, and other membership benefits.'}
                   </p>
                   <a
                     href="https://kayahotels.com/en/kaya-club/"
