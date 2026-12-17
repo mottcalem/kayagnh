@@ -7,14 +7,14 @@ export default function KayaClubRibbon() {
   const isTurkish = locale === 'tr';
   const benefits = isTurkish
     ? [
-        ['Hoş Geldiniz Bonusu', 'İlk konaklamanızda anında ödül puanı'],
-        ['Üyelere Özel %5 İndirim', 'Tüm rezervasyonlarda en iyi mevcut fiyat'],
+        ['Rezervasyonlarda %10’a Varan Ek İndirim', 'Uygun rezervasyonlarda üyelere özel avantajlar'],
+        ['SPA ve À La Carte Restoranlarda %20’ye Varan İndirim', 'Seçili hizmet ve restoranlarda üyelere özel avantajlar'],
         ['%6’ya Varan MoneyPoints', 'Harcadığınız her sterlinle puan kazanın'],
         ['Öncelikli Ayrıcalıklar', 'Erken giriş ve geç çıkış avantajı'],
       ]
     : [
-        ['Welcome Bonus', 'Instant reward points on your first stay'],
-        ['5% Member Discount', 'Best available rate on all bookings'],
+        ['Up to 10% Extra Off Bookings', 'Exclusive savings on eligible bookings'],
+        ['Up to 20% Off SPA & À La Carte Dining', 'Member savings on selected services and restaurants'],
         ['Earn up to 6% MoneyPoints', 'Earn points with every pound spent'],
         ['Priority Access', 'Early check-in and late check-out'],
       ];
