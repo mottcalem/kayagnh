@@ -68,6 +68,9 @@ export default function FestiveOfferDetail({ offer, locale = 'en' }) {
               ))}
             </div>
           ) : null}
+          {offer.closedNotice ? (
+            <p className="festive-offer-closed-notice">{offer.closedNotice}</p>
+          ) : null}
         </div>
       </div>
       <section className="section festive-season-contact" aria-label={isTr ? 'Yılbaşı dönemi talepleri' : 'Festive enquiries'}>

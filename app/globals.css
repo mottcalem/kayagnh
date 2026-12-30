@@ -7773,6 +7773,17 @@ body:has(.legal-section--top) .nav-logo-sticky {
     line-height: 1.65;
 }
 
+.festive-offer-closed-notice {
+    margin: 22px 0 0;
+    padding: 14px 18px;
+    border: 1px solid rgba(174, 145, 91, 0.55);
+    background: rgba(174, 145, 91, 0.08);
+    color: var(--color-navy);
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+}
+
 .festive-offer-detail--structured .whats-on-event-detail-actions--stack {
     align-items: flex-start;
 }
