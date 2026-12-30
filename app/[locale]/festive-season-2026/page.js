@@ -106,6 +106,11 @@ export default async function FestiveSeason2026Page() {
               <Link href="/rails-restaurant">RAILS Restaurant &amp; Little Bar</Link>, or host a private celebration in
               one of our elegant <Link href="/meetings-and-events">event spaces</Link> for a truly memorable occasion.</>}
             </p>
+            <p className="festive-season-closed-notice">
+              {isTr
+                ? 'Rezervasyonlarımız sona ermiştir. İlginiz için teşekkür ederiz.'
+                : 'Reservations are now closed. Thank you for your interest and kind attention.'}
+            </p>
             <div className="editorial-intro-actions festive-season-brochures">
               {localizedBrochures.map((item) => (
                 <a

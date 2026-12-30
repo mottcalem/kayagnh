@@ -1,7 +1,7 @@
 import PageHero from '@/components/PageHero';
 import { getLocale } from 'next-intl/server';
 import { EditorialIntro, ImageCta } from '@/components/Editorial';
-import { getCareersIntro, VACANCIES } from '@/lib/careers';
+import { getCareersIntro, getVacancies } from '@/lib/careers';
 import { getRouteMetadata } from '@/lib/seo-metadata';
 
 export async function generateMetadata() {
@@ -21,7 +21,7 @@ export default async function CareersPage() {
   const locale = await getLocale();
   const isTr = locale === 'tr';
   const careerIntro = getCareersIntro(locale);
-  const [vacancy] = VACANCIES;
+  const [vacancy] = getVacancies(locale);
   const hasVacancy = Boolean(vacancy);
 
   return (
@@ -42,7 +42,7 @@ export default async function CareersPage() {
         image={careerIntro.image}
       />
 
-      <section className="section job-section" id="vacancies" aria-label="Current vacancies">
+      <section className="section job-section" id="vacancies" aria-label={isTr ? 'Güncel ilanlar' : 'Current vacancies'}>
         <div className="container">
           <div className="section-header reveal">
             <span className="section-tag">{isTr ? 'Güncel İlanlar' : 'Current Vacancies'}</span>
@@ -71,7 +71,7 @@ export default async function CareersPage() {
                 </div>
 
                 <a className="btn btn-primary" href={vacancy.applyUrl} target="_blank" rel="noopener noreferrer">
-                  Apply via Caterer
+                  {isTr ? 'Caterer Üzerinden Başvurun' : 'Apply via Caterer'}
                 </a>
               </article>
 
@@ -101,11 +101,11 @@ export default async function CareersPage() {
       {hasVacancy ? (
         <ImageCta
           image="/img/basic/gnh-hero-exterior-1600_3.webp"
-          tag="Ready to join the team?"
-          title={`Apply for the ${vacancy.title} position`}
-          description="Please note that applications will only be accepted via Caterer."
+          tag={isTr ? 'Ekibimize katılmaya hazır mısınız?' : 'Ready to join the team?'}
+          title={isTr ? `${vacancy.title} pozisyonuna başvurun` : `Apply for the ${vacancy.title} position`}
+          description={isTr ? 'Başvurular yalnızca Caterer üzerinden kabul edilmektedir.' : 'Please note that applications will only be accepted via Caterer.'}
           href={vacancy.applyUrl}
-          cta="Apply via Caterer"
+          cta={isTr ? 'Caterer Üzerinden Başvurun' : 'Apply via Caterer'}
         />
       ) : null}
     </>

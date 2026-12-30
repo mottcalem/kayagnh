@@ -7715,6 +7715,18 @@ body:has(.legal-section--top) .nav-logo-sticky {
     width: 100%;
 }
 
+.festive-season-closed-notice {
+    width: min(100%, 680px);
+    margin: clamp(22px, 3vw, 32px) auto 0;
+    padding: 14px 20px;
+    border: 1px solid rgba(174, 145, 91, 0.55);
+    background: rgba(174, 145, 91, 0.08);
+    color: var(--color-navy);
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+}
+
 .festive-season-contact .section-header {
     margin-bottom: 0;
 }
