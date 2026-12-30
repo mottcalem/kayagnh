@@ -17,6 +17,17 @@ const startOfToday = () => {
   return d;
 };
 
+/** Compare calendar dates (ignore time-of-day). */
+const calendarDayTime = (date) => {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+};
+
+const isBeforeCalendarDay = (a, b) => calendarDayTime(a) < calendarDayTime(b);
+
+const isOnOrBeforeCalendarDay = (a, b) => calendarDayTime(a) <= calendarDayTime(b);
+
 const addDays = (date, days) => {
   const d = new Date(date);
   d.setDate(d.getDate() + days);
@@ -119,12 +130,11 @@ export default function BookingWidget() {
 
   useEffect(() => {
     const base = startOfToday();
-    const firstNight = addDays(base, 1);
-    const lastNight = addDays(base, 3);
-    setCheckin(firstNight);
+    const lastNight = addDays(base, 2);
+    setCheckin(base);
     setCheckout(lastNight);
     setView({
-      checkin: { month: firstNight.getMonth(), year: firstNight.getFullYear() },
+      checkin: { month: base.getMonth(), year: base.getFullYear() },
       checkout: { month: lastNight.getMonth(), year: lastNight.getFullYear() },
     });
     setMounted(true);
@@ -194,7 +204,7 @@ export default function BookingWidget() {
     if (field === 'checkin') {
       setCheckin(date);
       let nextCheckout = addDays(date, 2);
-      if (nextCheckout <= date) nextCheckout = addDays(date, 1);
+      if (isOnOrBeforeCalendarDay(nextCheckout, date)) nextCheckout = addDays(date, 1);
       setCheckout(nextCheckout);
       setView((prev) => ({
         ...prev,
@@ -296,7 +306,7 @@ export default function BookingWidget() {
                         locale={locale}
                         onNav={handleNav}
                         onSelect={(date) => selectDate('checkin', date)}
-                        isDisabled={(date) => date <= today}
+                        isDisabled={(date) => !today || isBeforeCalendarDay(date, today)}
                         isSelected={(date) => sameDay(date, checkin)}
                         isInRange={() => false}
                       />
@@ -319,7 +329,9 @@ export default function BookingWidget() {
                         locale={locale}
                         onNav={handleNav}
                         onSelect={(date) => selectDate('checkout', date)}
-                        isDisabled={(date) => date <= (checkin || today)}
+                        isDisabled={(date) =>
+                          isOnOrBeforeCalendarDay(date, checkin || today)
+                        }
                         isSelected={(date) => sameDay(date, checkout)}
                         isInRange={(date) => !!checkin && !!checkout && date > checkin && date < checkout}
                       />

@@ -7,6 +7,7 @@
     "dev:clean": "rm -rf .next node_modules/.cache && next dev",
     "build": "next build",
     "start": "next start",
+    "start:prod": "next start -p 3010",
     "lint": "eslint .",
     "check:routes": "node scripts/check-route-parity.mjs",
     "check:links": "node scripts/check-internal-links.mjs",
